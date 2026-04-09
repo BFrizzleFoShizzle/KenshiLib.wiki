@@ -17,6 +17,13 @@ It's also important to note that `GetRealAddress()` should only be used for func
 
 The current `GetRealAddress()` implementation also breaks if `whole program optimization` is disabled in your compilation settings (this commonly occurs in `Debug` builds).
 
+There are some functions that C++ doesn't allow you to get the address of (constructors, destructors, virtual methods, etc). KenshiLib creates an extra definition for these methods with the same address to work around this. 
+| Method type | Hookable definition name |
+|-------------|--------------------------|
+| Constructor | \_CONSTRUCTOR            |
+| Destructor  | \_DESTRUCTOR             |
+| Virtual     | \_NV\_[function name]    |
+
 If multiple plugins hook the same function, calling the "continue" function pointer will call the next hook instead of the original implementation. E.g. if plugin A hooks function F and plugin B hooks the same function and both hooks call the continue function, calls to F will go (B hook) -> (A hook) -> (original F). This also means both plugins are able to drop the call to F. Also if plugin b calls the continue function outside of it's hook, it will call (A hook) -> (original F) and if plugin B calls the continue function outside of it's hook, it'll call (original F) without triggering either plugin A or B's hooks.
 
 ## General hooking advice
