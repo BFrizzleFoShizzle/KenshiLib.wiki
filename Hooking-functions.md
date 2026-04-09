@@ -44,12 +44,13 @@ struct A
 }
 
 void (*fun_orig)(A* thisptr, void* arg1);
-void (fun_hook)(A* thisptr, void* arg1)
+void fun_hook(A* thisptr, void* arg1)
 {
 	fun_orig(thisptr, arg1);
 }
 ```
-There are more requirements for member functions that return struct/class types by value (TODO the address of the return value is passed in as an arg, I need to check what the order is because I remember it being werid).
+This is not required for static functions.  
+There are more requirements for member functions that return struct/class types by value (TODO the return value has to be converted to a pointer and the address of the return value is passed in as an arg, I need to check what the arg order is because I remember it being werid).
 
 
 ## Advanced methods
