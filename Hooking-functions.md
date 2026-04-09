@@ -17,7 +17,7 @@ It's also important to note that `GetRealAddress()` should only be used for func
 
 The current `GetRealAddress()` implementation also breaks if `whole program optimization` is disabled in your compilation settings (this commonly occurs in `Debug` builds).
 
-There are some functions that C++ doesn't allow you to get the address of (constructors, destructors, virtual methods, etc). KenshiLib creates an extra definition for these methods with the same address to work around this. 
+There are some function types that C++ doesn't allow you to get the address of (constructors, destructors, virtual methods, etc). KenshiLib creates an extra definition for these methods with the same address to work around this. 
 | Method type | Hookable definition name |
 |-------------|--------------------------|
 | Constructor | \_CONSTRUCTOR            |
