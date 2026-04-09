@@ -62,6 +62,7 @@ void fun_hook(A* thisptr, void* arg1)
 This is not required for static functions.  
 There are more requirements for member functions that return struct/class types by value (TODO the return value has to be converted to a pointer and the address of the return value is passed in as an arg, I need to check what the arg order is because I remember it being werid).
 
+You should also know that a virtual function hook will trigger for all classes that inherit the implementation of that function. i.e your hook will also apply to all child classes that don't override the method.
 
 ## Advanced methods
 KenshiLib doesn't currently export VMT symbols. If you have a need for VMT hooks, let me know and we can talk about it.
