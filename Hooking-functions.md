@@ -32,11 +32,13 @@ If multiple plugins hook the same function, calling the "continue" function poin
 ## General hooking advice
 Most commonly, hooks are used to inject your code as a wrapper around another function.
 ```
+void* someFunction(void* arg1) { ... };
+
 void* (*someFunction_orig)(void* arg1);
 void* someFunction_hook(void* arg1)
 {
 	// you can edit state or args before the call
-	void* returnVal = someFunction(arg1); // call the original
+	void* returnVal = someFunction_orig(arg1); // call the original
 	// you can edit state or return value after call
 	return returnVal;
 }
